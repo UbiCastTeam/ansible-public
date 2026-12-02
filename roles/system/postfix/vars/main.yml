@@ -3,6 +3,6 @@
 # Packages required for the group
 postfix_packages:
   - postfix
-  - bsd-mailx
+  - bsd-mailx  # used by smartmontools, see RM#42591
 
 ...
