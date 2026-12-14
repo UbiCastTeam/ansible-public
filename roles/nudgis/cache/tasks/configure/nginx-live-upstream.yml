@@ -1,10 +1,23 @@
 ---
 
-- name: "Fill the nginx Live proxypass"
+- name: "Set vhost live origin variable"
   notify: "Restart nginx"
   ansible.builtin.replace:
-    path: /etc/ubicast-mediacache/nginx/proxy-live.conf
-    regexp: ^(proxy_pass)\s+.*(;)$
-    replace: \1 https://{{ live_domain }}\2
+    path: /etc/nginx/sites-available/ubicast-mediacache.conf
+    regexp: ^(\s+set \$ubicast_mediacache_live_origin)\s+.*(;)$
+    replace: \1 "https://{{ live_domain }}"\2
+
+# A domain must be declared only once in nginx
+# So it is declared only when frontend domain != live_domain
+- name: "Declare the live origin domain"
+  notify: "Restart nginx"
+  ansible.builtin.blockinfile:
+    path: /etc/ubicast-mediacache/nginx/origins.conf
+    marker: "# {mark} ANSIBLE MANAGED BLOCK -- LIVE origin"
+    block: |
+      upstream {{ live_domain }} {
+          server {{ live_domain }}:443;
+      }
+  when: live_domain != nudgis_front_domain
 
 ...

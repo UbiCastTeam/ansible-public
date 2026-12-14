@@ -13,9 +13,9 @@
     - name: "Authorize Nudgis Cache on the Nudgis Front(s)"
       notify: "Restart nginx on the nudgis fronts"
       ansible.builtin.lineinfile:
-        path: /etc/nginx/conf.d/ubicast-mediaserver-securelink.conf
+        path: /etc/ubicast-mediaserver/nginx/secure-token.conf
         line: "{{ '\t' }}{{ securelink_ip }} 1;"  # noqa jinja[spacing]
-        insertafter: ^geo
+        insertafter: ^geo \$mediaserver_whitelist_address\s
       delegate_to: "{{ item }}"
       delegate_facts: true
       loop: "{{ groups['front'] }}"

@@ -1,5 +1,12 @@
 ---
 
+# Fix for RM#42581
+- name: "Enable and start the clamav-daemon service"
+  ansible.builtin.service:
+    name: clamav-daemon
+    enabled: true
+    state: started
+
 - name: "Stats Nudgis Manager main configuration file"
   ansible.builtin.stat:
     path: "/etc/ubicast-skyreach/install.ini"
