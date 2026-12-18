@@ -1,12 +1,12 @@
 ---
 
-- name: "Create user group - {{ user }}"
+- name: "Create user group - {{ user_name }}"
   ansible.builtin.group:
     name: "{{ user_name }}"
     gid: "{{ user_id }}"
     state: present
 
-- name: "Create user - {{ user }}"
+- name: "Create user - {{ user_name }}"
   ansible.builtin.user:
     name: "{{ user_name }}"
     group: "{{ user_name }}"
